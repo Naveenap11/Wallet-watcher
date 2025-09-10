@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Wallet Watcher</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body onload="checkUser()">
+
+  <!-- Header Section -->
+  <div class="header">
+    <div class="header-title">💰 Wallet Watcher</div>
+    <div class="header-right">
+      <span>Welcome, <strong id="welcome-user"></strong></span>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="main-container">
+
+    <!-- Balance Section -->
+    <div class="balance-section">
+      <h2>Balance: ₹<span id="balance">0</span></h2>
+      <div class="income-expense">
+        <span class="green">Income: ₹<span id="income">0</span></span>
+        <span class="red">Expenses: ₹<span id="expense">0</span></span>
+      </div>
+      <div id="warning-message" class="warning-box"></div>
+    </div>
+
+    <!-- Transactions & Add Entry -->
+    <div class="content">
+
+      <!-- Transactions Card -->
+      <div class="card transactions">
+        <h3>Transactions</h3>
+        <table>
+          <thead style="background-color: #e3f7e3;">
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Amount</th>
+              <th>Type</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="transaction-list"></tbody>
+        </table>
+      </div>
+
+      <!-- Add Entry Card -->
+      <div class="card add-entry">
+        <h3>Add Entry</h3>
+
+        <label for="type">Type</label>
+        <select id="type" onchange="updateSuggestions()">
+          <option value="Income">Income</option>
+          <option value="Expense">Expense</option>
+        </select>
+
+        <label for="entry-name">Name</label>
+        <input list="name-suggestions" id="entry-name" placeholder="e.g. Rent, Salary" />
+        <datalist id="name-suggestions">
+          <!-- Populated dynamically -->
+        </datalist>
+
+        <label for="entry-amount">Amount</label>
+        <input type="number" id="entry-amount" placeholder="Enter amount" />
+
+        <!-- Add + Save Buttons -->
+        <button class="add-btn" onclick="addEntry()">+ Add</button>
+        <button class="save-btn" onclick="saveEditedEntry()" style="display: none;">Save Changes</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

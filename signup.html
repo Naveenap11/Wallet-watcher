@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign Up - Wallet Watcher</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+  <div class="form-box">
+    <h2>Sign Up</h2>
+
+    <input type="text" id="signup-username" placeholder="Enter Username" required>
+    <input type="email" id="signup-email" placeholder="Enter Email" required>
+    <input type="password" id="signup-password" placeholder="Enter Password" required>
+    <input type="password" id="signup-confirm" placeholder="Confirm Password" required>
+
+    <button onclick="signup()">Create Account</button>
+
+    <p class="bottom-link">
+      Already have an account? <a href="login.html">Login here</a>
+    </p>
+  </div>
+
+  <script>
+    function signup() {
+      let username = document.getElementById("signup-username").value.trim();
+      let email = document.getElementById("signup-email").value.trim();
+      let pass = document.getElementById("signup-password").value;
+      let confirm = document.getElementById("signup-confirm").value;
+
+      if (!username || !email || !pass || !confirm) {
+        alert("Please fill in all fields.");
+        return;
+      }
+
+      if (pass !== confirm) {
+        alert("Passwords don't match!");
+        return;
+      }
+
+      let users = JSON.parse(localStorage.getItem("users")) || [];
+      let existing = users.find(user => user.username === username || user.email === email);
+      if (existing) {
+        alert("⚠️ You already have an account with this username or email.");
+        return;
+      }
+
+      users.push({ username, email, pass });
+      localStorage.setItem("users", JSON.stringify(users));
+
+      alert("✅ Account created successfully!");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>
